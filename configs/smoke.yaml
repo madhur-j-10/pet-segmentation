@@ -1,0 +1,16 @@
+# Smoke test: checks the whole pipeline end to end on a laptop CPU in minutes.
+# The numbers it produces are NOT meaningful results. They go to results_smoke/.
+inherit: default.yaml
+
+output_dir: results_smoke
+
+data:
+  image_size: 96
+  max_train: 96
+  max_val: 32
+  max_test: 48
+
+train:
+  epochs: 2
+  batch_size: 16
+  num_workers: 0

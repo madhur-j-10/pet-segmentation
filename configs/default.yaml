@@ -1,0 +1,83 @@
+# Full experiment configuration: the settings used for the reported results.
+# Intended for a GPU runtime (Google Colab T4: about 1-1.5 h for all six runs).
+#
+# Every experiment below inherits these shared settings and overrides only
+# what it changes, so experiments differ in exactly one factor.
+
+seed: 42
+deterministic: false        # true = bit-exact cuDNN, but slower
+device: auto                # auto | cuda | cpu | mps
+output_dir: results
+
+data:
+  root: data/oxford-iiit-pet
+  download: true
+  image_size: 256           # images and masks resized to 256x256
+  val_fraction: 0.15        # of the official trainval list (stratified by breed)
+  max_train: null           # null = use all; integers give a subset (smoke tests)
+  max_val: null
+  max_test: null
+
+augmentation:
+  enabled: true
+  crop_scale: [0.5, 1.0]    # RandomResizedCrop area range
+  rotation_deg: 15
+  rotation_p: 0.3
+  jitter: 0.3               # brightness / contrast / saturation
+  hue: 0.03
+
+model:
+  name: unet_resnet
+  backbone: resnet18
+  pretrained: true          # ImageNet weights for the encoder
+
+loss:
+  name: ce                  # ce | dice | combined
+  w_ce: 1.0
+  w_dice: 1.0
+
+train:
+  epochs: 30
+  batch_size: 16
+  lr: 0.001
+  encoder_lr_mult: 0.1      # pretrained encoder learns 10x slower
+  weight_decay: 0.0001
+  warmup_epochs: 1
+  amp: true                 # mixed precision on CUDA
+  num_workers: 2
+
+# --------------------------------------------------------------------------- #
+# Experiments (6 runs). Ablation groups used for the tables are listed below.
+# --------------------------------------------------------------------------- #
+experiments:
+  baseline_ce_aug:
+    model: {name: baseline_cnn}
+  baseline_ce_noaug:
+    model: {name: baseline_cnn}
+    augmentation: {enabled: false}
+  unet_ce_aug: {}
+  unet_ce_noaug:
+    augmentation: {enabled: false}
+  unet_dice_aug:
+    loss: {name: dice}
+  unet_combined_aug:
+    loss: {name: combined}
+
+ablations:
+  A1_architecture:
+    title: "Baseline CNN vs. U-Net/ResNet-18 (CE loss, with augmentation)"
+    runs: [baseline_ce_aug, unet_ce_aug]
+  A2_augmentation:
+    title: "With vs. without data augmentation (CE loss, both models)"
+    runs: [baseline_ce_noaug, baseline_ce_aug, unet_ce_noaug, unet_ce_aug]
+  A3_loss:
+    title: "Loss functions on U-Net/ResNet-18 (with augmentation)"
+    runs: [unet_ce_aug, unet_dice_aug, unet_combined_aug]
+
+display_names:
+  baseline_ce_aug: "Baseline CNN (CE, aug)"
+  baseline_ce_noaug: "Baseline CNN (CE, no aug)"
+  unet_ce_aug: "U-Net/ResNet18 (CE, aug)"
+  unet_ce_noaug: "U-Net/ResNet18 (CE, no aug)"
+  unet_dice_aug: "U-Net/ResNet18 (Dice, aug)"
+  unet_combined_aug: "U-Net/ResNet18 (CE+Dice, aug)"

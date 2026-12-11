@@ -1,0 +1,15 @@
+# dataset and caches (downloaded automatically)
+data/
+# large checkpoints (best.pt ~55 MB each); share via Drive/Releases instead
+*.pt
+# smoke-test / CPU outputs (not the reported results)
+results_smoke/
+results_cpu/
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.part
+.tmp_render/

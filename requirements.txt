@@ -1,0 +1,12 @@
+# Core (Google Colab already ships torch/torchvision/numpy/pandas/matplotlib)
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pillow>=10.0
+pyyaml>=6.0
+tqdm>=4.65
+# Only for building the report (PDF) and presentation (PPTX) from results/
+reportlab>=4.0
+python-pptx>=0.6.23

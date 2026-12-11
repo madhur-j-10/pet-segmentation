@@ -1,0 +1,13 @@
+# Reduced setting for running all experiments without a GPU (several hours on a
+# modern CPU). Results will be lower than with configs/default.yaml.
+inherit: default.yaml
+
+output_dir: results_cpu
+
+data:
+  image_size: 128
+
+train:
+  epochs: 12
+  batch_size: 16
+  num_workers: 2
