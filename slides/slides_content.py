@@ -1,4 +1,4 @@
-"""Slide content for scripts/make_slides.py: about 15 minutes, 18 main slides.
+"""Slide content for scripts/make_slides.py: about 15 minutes, 17 slides.
 
 Each slide is a dict. Text passes through `fill`, so {{placeholders}} turn into numbers
 from results/ (same values as the report). Speaker notes are in "notes".
@@ -243,10 +243,4 @@ as pet. The genuine failure is the tiny miniature pinscher on the rocks, which i
                       "Remaining genuine errors: small pets, thin structures, the ambiguous border band",
                       "Future: higher resolution, multi-seed runs, boundary-aware losses, stronger encoders (ResNet-50, ViT/SAM)"],
              notes="""Restate the main findings in one sentence each, then future work. Invite questions. (~1 min)"""),
-        # 18 ----------------------------------------------------------------- #
-        dict(section="", title="Thank you: questions?",
-             bullets=["Code, configs, results and report: GitHub repository (see README)",
-                      "References: Parkhi et al. 2012 (dataset) · Ronneberger et al. 2015 (U-Net) · He et al. 2016 (ResNet) · "
-                      "Long et al. 2015 (FCN) · Milletari et al. 2016 (Dice loss)"],
-             notes="Open the floor for questions. Backup viva slides follow."),
     ]

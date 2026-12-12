@@ -4,7 +4,7 @@
 
 Slide text is defined in slides/slides_content.py (SLIDES list); numbers use the
 same {{placeholders}} as the report, so slides and report always agree.
-Viva questions are read from docs/viva_questions.md and added as appendix slides.
+With --with-viva, the questions in docs/viva_questions.md are added as appendix slides.
 """
 from __future__ import annotations
 
@@ -270,6 +270,7 @@ def main():
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--content", default="slides/slides_content.py")
     ap.add_argument("--viva", default="docs/viva_questions.md")
+    ap.add_argument("--with-viva", action="store_true", help="append viva Q&A appendix slides")
     ap.add_argument("--out", default="slides/Pet_Segmentation_Presentation.pptx")
     args = ap.parse_args()
     cfg_path = setup(args.config)
@@ -294,7 +295,7 @@ def main():
     deck = Deck()
     for spec in mod.build_slides(ctx):
         render_slide(deck, spec, ctx)
-    if viva.exists():
+    if args.with_viva and viva.exists():
         add_viva(deck, parse_viva(fill(viva.read_text(), v)))
     deck.save(out)
     print(f"Presentation written to {out} ({deck.n} slides)")
