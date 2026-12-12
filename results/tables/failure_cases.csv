@@ -1,0 +1,7 @@
+index,name,breed,species,pet_iou,pixel_acc,pet_fraction
+3473,wheaten_terrier_195,wheaten_terrier,dog,0.0,0.91801,0.0
+2005,Maine_Coon_268,Maine_Coon,cat,0.0,0.03906,0.18802
+2837,saint_bernard_60,saint_bernard,dog,0.0,0.83272,0.0
+2856,saint_bernard_78,saint_bernard,dog,0.0,0.58681,0.0
+1858,keeshond_7,keeshond,dog,0.0,0.01164,0.0
+2154,miniature_pinscher_76,miniature_pinscher,dog,0.0,0.91623,0.0256

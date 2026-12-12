@@ -1,0 +1,4 @@
+{
+  "best_experiment_by_val_miou": "unet_combined_aug",
+  "baseline": "baseline_ce_aug"
+}

@@ -175,49 +175,55 @@ as the background. (~1 min)"""),
              caption=[f("Best model by validation mIoU: **{{best.name}}**: test mIoU {{best.miou}}, pet IoU {{best.pet_iou}}"),
                       f("Pixel accuracy is high for all models because background dominates; mIoU and border IoU separate them")],
              notes=f("""Read the table from the bottom line: the best run is {{best.name}} with test mIoU {{best.miou}}.
-Point out that pixel accuracy is misleading on imbalanced data, which is why we report IoU and Dice per class.
-(~1 min)""")),
+All four U-Net runs beat both baselines on every metric. Pixel accuracy only ranges 0.89–0.94, while border
+IoU ranges 0.49–0.63: pixel accuracy hides the differences, which is why we report IoU and Dice per class.
+The three U-Net loss variants are within 0.004 mIoU of each other. (~1 min)""")),
         # 10 ----------------------------------------------------------------- #
         dict(section="Ablation 1", title="Baseline CNN vs. U-Net/ResNet-18", layout="two_images",
              images=["bars_A1_architecture.png", "curves_A1_architecture.png"],
              caption=f("U-Net/ResNet-18 vs. baseline (both CE + aug): mIoU {{gain_arch.miou:+.3f}}, border IoU {{gain_arch.border_iou:+.3f}}"),
-             notes=f("""The architecture gives the largest gain: mIoU changes by {{gain_arch.miou:+.3f}}. The learning
-curves show the pretrained U-Net reaching a high validation mIoU within a few epochs, whereas the baseline
-improves slowly. The border class benefits most because skip connections preserve edges. (~1 min)""")),
+             notes=f("""The architecture gives the largest gain: mIoU changes by {{gain_arch.miou:+.3f}}. This is the largest
+effect in the study. The learning curves show the pretrained U-Net at 0.74 validation mIoU after ONE epoch,
+which is what the baseline reaches after all 30. The baseline is still improving at epoch 30. Border IoU
+gains most ({{gain_arch.border_iou:+.3f}}) because skip connections preserve edges. (~1 min)""")),
         # 11 ----------------------------------------------------------------- #
         dict(section="Ablation 2", title="With vs. without data augmentation", layout="two_images",
              images=["bars_A2_augmentation.png", "augmentation_generalisation_gap.png"],
              caption=f("Augmentation: baseline mIoU {{gain_aug_base.miou:+.3f}}, U-Net mIoU {{gain_aug_unet.miou:+.3f}}"),
              notes=f("""Augmentation changes baseline mIoU by {{gain_aug_base.miou:+.3f}} and U-Net mIoU by
-{{gain_aug_unet.miou:+.3f}}. The right plot shows train vs. validation loss: without augmentation the gap
-between training and validation loss is larger (overfitting). (~1 min)""")),
+{{gain_aug_unet.miou:+.3f}}. It helps both, and the scratch baseline more, since the pretrained encoder already knows
+many invariances. Right plot: without augmentation (grey) training loss keeps falling to ~0.06–0.08 while
+validation loss rises after about epoch 10, which is clear overfitting. With augmentation the curves stay close. (~1 min)""")),
         # 12 ----------------------------------------------------------------- #
         dict(section="Ablation 3", title="Loss functions: CE vs. Dice vs. CE + Dice", layout="two_images",
              images=["bars_A3_loss.png", "per_class_iou.png"],
              caption=f("vs. CE: Dice mIoU {{gain_dice.miou:+.3f}} (border {{gain_dice.border_iou:+.3f}}); CE + Dice mIoU {{gain_comb.miou:+.3f}} (border {{gain_comb.border_iou:+.3f}})"),
              notes=f("""CE treats every pixel equally, so the rare border class contributes little to the loss. Dice
 measures overlap per class and averages over classes, so the border class gets equal weight. Results: Dice
-changes mIoU by {{gain_dice.miou:+.3f}} and CE+Dice by {{gain_comb.miou:+.3f}} relative to CE. (~1 min)""")),
+changes mIoU by {{gain_dice.miou:+.3f}} and CE+Dice by {{gain_comb.miou:+.3f}} relative to CE; both raise border IoU and recall,
+CE keeps a slightly higher pet IoU. Be honest: differences this small (<0.004) are within single-seed noise;
+the best run on validation (CE+Dice) and on test (Dice) differ. (~1 min)""")),
         # 13 ----------------------------------------------------------------- #
         dict(section="Results", title="Predicted segmentation masks (test images)", layout="image",
              image="qualitative_predictions.png",
              caption="Randomly chosen test images; overlay: blue = pet, yellow = border",
-             notes="""Six randomly chosen test images, not hand-picked. Compare the baseline's blobby masks with the
-U-Net's sharper outlines (ears, legs, tails). The per-image pet IoU is shown under each prediction. (~1 min)"""),
+             notes="""Six randomly chosen test images, not hand-picked. Compare the baseline's coarser masks with the
+U-Net's sharper outlines, e.g. the basset hound (0.68 → 0.94) and the Saint Bernard's legs. The per-image pet IoU is shown under each prediction. (~1 min)"""),
         # 14 ----------------------------------------------------------------- #
-        dict(section="Failure analysis", title="Failure cases: where the best model breaks", layout="image",
+        dict(section="Failure analysis", title="Failure cases: the 6 worst test images", layout="image",
              image="failure_cases.png",
-             caption=f("The 6 test images with the lowest pet IoU for {{best.name}} ({{frac_below_05:.1f}}% of test images have pet IoU < 0.5)"),
-             notes="""These are the worst test images for the best model. Typical causes to point out (check the figure):
-pet very small or partly out of frame, low contrast between fur and background, unusual poses, people or
-other objects touching the pet, and occasional ambiguous ground truth. (~1 min)"""),
+             caption=f("Lowest pet IoU for {{best.name}}. 4 of 6 have an empty ground-truth mask (label errors); only {{frac_below_05:.1f}}% of test images score < 0.5"),
+             notes="""Key finding: most of the six worst cases are LABEL errors. For the wheaten terrier, both Saint Bernards
+and the keeshond the official trimap has no pet pixels at all (we checked the raw files; 7 test images are
+like this). The model actually finds the dog, but scores IoU 0. The Maine Coon's trimap marks only a strip
+as pet. The genuine failure is the tiny miniature pinscher on the rocks, which is almost missed. (~1 min)"""),
         # 15 ----------------------------------------------------------------- #
         dict(section="Failure analysis", title="Limitations: what makes images hard", layout="two_images",
              images=["pet_size_vs_iou.png", "per_breed_pet_iou.png"],
              caption=f("Smallest 10% of pets: IoU {{small_pet_iou:.2f}} vs. largest 10%: {{large_pet_iou:.2f}}  ·  cats {{cat_iou:.3f}} vs. dogs {{dog_iou:.3f}}"),
              notes=f("""Performance depends strongly on how much of the image the pet covers: mean pet IoU is
 {{small_pet_iou:.2f}} for the smallest 10% of pets and {{large_pet_iou:.2f}} for the largest 10%. Hardest breeds:
-{{worst_breeds}}. Other limitations: single seed, fixed 256 px square input, ambiguous border labels. (~1 min)""")),
+{{worst_breeds}}. Other limitations: single seed, fixed 256 px square input, ambiguous border labels, a few wrong test labels. (~1 min)""")),
         # 16 ----------------------------------------------------------------- #
         dict(section="Contributions", title="Contributions",
              bullets=["Reproducible PyTorch pipeline: config-driven, seeded, resumable, one-click Colab notebook",
@@ -233,7 +239,8 @@ other objects touching the pet, and occasional ambiguous ground truth. (~1 min)"
              bullets=[f("**{{best.name}}** is best: test mIoU {{best.miou}}, pet IoU {{best.pet_iou}}, pixel accuracy {{best.acc}}"),
                       f("Skip connections + pretrained residual encoder: biggest gain (mIoU {{gain_arch.miou:+.3f}} over the baseline)"),
                       f("Augmentation: mIoU {{gain_aug_base.miou:+.3f}} (baseline), {{gain_aug_unet.miou:+.3f}} (U-Net)"),
-                      "Remaining errors: small pets, low contrast, the ambiguous border band",
+                      "Loss choice matters little (≤ 0.004 mIoU); worst test cases are mostly annotation errors",
+                      "Remaining genuine errors: small pets, thin structures, the ambiguous border band",
                       "Future: higher resolution, multi-seed runs, boundary-aware losses, stronger encoders (ResNet-50, ViT/SAM)"],
              notes="""Restate the main findings in one sentence each, then future work. Invite questions. (~1 min)"""),
         # 18 ----------------------------------------------------------------- #

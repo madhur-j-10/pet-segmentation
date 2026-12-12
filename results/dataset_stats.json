@@ -1,0 +1,15 @@
+{
+  "train": 3129,
+  "val": 551,
+  "test": 3669,
+  "class_pixel_share_train": {
+    "background": 0.5862105830708568,
+    "pet": 0.300217874441028,
+    "border": 0.11357154248811521
+  },
+  "train_species_counts": {
+    "dog": 2119,
+    "cat": 1010
+  },
+  "image_size": 256
+}

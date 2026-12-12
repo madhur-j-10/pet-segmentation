@@ -1,0 +1,11 @@
+{
+  "wall_clock_s_this_session": {
+    "baseline_ce_aug": 1350.5,
+    "baseline_ce_noaug": 773.5,
+    "unet_ce_aug": 1507.5,
+    "unet_ce_noaug": 906.9,
+    "unet_dice_aug": 1471.6,
+    "unet_combined_aug": 1466.4
+  },
+  "total_s_this_session": 7529.9
+}

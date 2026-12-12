@@ -8,7 +8,20 @@ architecture, data augmentation, and the loss function (Cross-Entropy, Dice, CE 
 **Group:** Madhur Jain (24ucs116), Pallav Surana (24ucc187)
 
 <!-- RESULTS:START -->
-> Results are filled in after the full run (`results/tables/results.md`).
+**Test-set results** (3,669 official test images, 256×256, single run each, seed 42; best value per column in bold):
+
+| Model | mIoU | mDice | Pixel acc. | Precision | Recall | IoU pet | IoU border |
+|---|---|---|---|---|---|---|---|
+| Baseline CNN (CE, aug) | 0.753 | 0.848 | 0.907 | 0.859 | 0.840 | 0.829 | 0.525 |
+| Baseline CNN (CE, no aug) | 0.729 | 0.831 | 0.894 | 0.836 | 0.827 | 0.803 | 0.491 |
+| U-Net/ResNet18 (CE, aug) | 0.817 | 0.892 | **0.937** | **0.900** | 0.885 | **0.891** | 0.617 |
+| U-Net/ResNet18 (CE, no aug) | 0.802 | 0.882 | 0.931 | 0.889 | 0.876 | 0.877 | 0.594 |
+| U-Net/ResNet18 (Dice, aug) | **0.820** | **0.895** | 0.937 | 0.894 | **0.895** | 0.888 | **0.630** |
+| U-Net/ResNet18 (CE+Dice, aug) | 0.818 | 0.893 | 0.937 | 0.897 | 0.890 | 0.890 | 0.624 |
+
+Full tables: [`results/tables/results.md`](results/tables/results.md) · figures: [`results/figures/`](results/figures/) · report: [`report/Pet_Segmentation_Report.pdf`](report/Pet_Segmentation_Report.pdf)
+
+![Predictions](results/figures/qualitative_predictions.png)
 <!-- RESULTS:END -->
 
 ---

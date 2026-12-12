@@ -1,0 +1,65 @@
+seed: 42
+deterministic: false
+device: auto
+output_dir: results
+data:
+  root: data/oxford-iiit-pet
+  download: true
+  image_size: 256
+  val_fraction: 0.15
+  max_train: null
+  max_val: null
+  max_test: null
+augmentation:
+  enabled: false
+  crop_scale:
+  - 0.5
+  - 1.0
+  rotation_deg: 15
+  rotation_p: 0.3
+  jitter: 0.3
+  hue: 0.03
+model:
+  name: unet_resnet
+  backbone: resnet18
+  pretrained: true
+loss:
+  name: ce
+  w_ce: 1.0
+  w_dice: 1.0
+train:
+  epochs: 30
+  batch_size: 16
+  lr: 0.001
+  encoder_lr_mult: 0.1
+  weight_decay: 0.0001
+  warmup_epochs: 1
+  amp: true
+  num_workers: 2
+ablations:
+  A1_architecture:
+    title: Baseline CNN vs. U-Net/ResNet-18 (CE loss, with augmentation)
+    runs:
+    - baseline_ce_aug
+    - unet_ce_aug
+  A2_augmentation:
+    title: With vs. without data augmentation (CE loss, both models)
+    runs:
+    - baseline_ce_noaug
+    - baseline_ce_aug
+    - unet_ce_noaug
+    - unet_ce_aug
+  A3_loss:
+    title: Loss functions on U-Net/ResNet-18 (with augmentation)
+    runs:
+    - unet_ce_aug
+    - unet_dice_aug
+    - unet_combined_aug
+display_names:
+  baseline_ce_aug: Baseline CNN (CE, aug)
+  baseline_ce_noaug: Baseline CNN (CE, no aug)
+  unet_ce_aug: U-Net/ResNet18 (CE, aug)
+  unet_ce_noaug: U-Net/ResNet18 (CE, no aug)
+  unet_dice_aug: U-Net/ResNet18 (Dice, aug)
+  unet_combined_aug: U-Net/ResNet18 (CE+Dice, aug)
+name: unet_ce_noaug

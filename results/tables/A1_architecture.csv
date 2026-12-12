@@ -1,0 +1,3 @@
+model,mIoU,mDice,PixelAcc,Precision,Recall,IoU_pet,IoU_border,Δ mIoU vs first
+"Baseline CNN (CE, aug)",0.75302,0.84842,0.90676,0.85919,0.83952,0.82851,0.52526,0.00000
+"U-Net/ResNet18 (CE, aug)",0.81672,0.89194,0.93737,0.89995,0.88497,0.89078,0.61748,0.06370

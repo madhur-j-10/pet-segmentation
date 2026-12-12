@@ -34,16 +34,16 @@ We accumulate one confusion matrix over all test pixels and compute IoU, Dice, p
 Soft Dice loss = 1 − mean over classes of (2Σp·g + ε)/(Σp + Σg + ε), using softmax probabilities, so it is differentiable. It directly optimises overlap and gives each class equal weight regardless of its size, which helps rare classes such as the border. Cross-entropy gives smoother gradients early in training, which is why CE + Dice is a common combination.
 
 ### Q11. What did the loss-function ablation show?
-Relative to CE, Dice changed test mIoU by {{gain_dice.miou:+.3f}} and CE + Dice by {{gain_comb.miou:+.3f}}. Border IoU changed by {{gain_dice.border_iou:+.3f}} and {{gain_comb.border_iou:+.3f}} respectively, which is where the loss matters most.
+Relative to CE, Dice changed test mIoU by {{gain_dice.miou:+.3f}} and CE + Dice by {{gain_comb.miou:+.3f}}. Border IoU changed by {{gain_dice.border_iou:+.3f}} and {{gain_comb.border_iou:+.3f}} respectively, and mean recall went up, while CE kept a slightly higher pet IoU. All three are within 0.004 mIoU, which is within the noise of single-seed runs, so we do not claim one loss is clearly better.
 
 ### Q12. What did augmentation change, and why might the effect differ between the two models?
-Augmentation changed mIoU by {{gain_aug_base.miou:+.3f}} for the baseline and by {{gain_aug_unet.miou:+.3f}} for the U-Net. A scratch model has to learn invariances from the data alone, while a pretrained encoder has already learned many of them from ImageNet. The effect of augmentation can therefore depend on the model. Augmentation also reduces the gap between training and validation loss.
+Augmentation changed mIoU by {{gain_aug_base.miou:+.3f}} for the baseline and by {{gain_aug_unet.miou:+.3f}} for the U-Net. A scratch model has to learn invariances from the data alone, while a pretrained encoder has already learned many of them from ImageNet. That matches what we saw: the baseline gained more. Without augmentation, both models overfit: training loss fell to 0.06–0.08 while validation loss rose after about epoch 10.
 
 ### Q13. How do you make sure the mask stays aligned with the augmented image?
 We use torchvision v2 transforms with the image wrapped as `tv_tensors.Image` and the mask as `tv_tensors.Mask`. The same random crop, flip and rotation are applied to both, masks are resampled with nearest neighbour (no invalid in-between labels), and colour jitter is applied only to the image.
 
 ### Q14. What are the main failure cases of your best model?
-Small pets (mean IoU {{small_pet_iou:.2f}} for the smallest 10% vs. {{large_pet_iou:.2f}} for the largest 10%), low contrast between fur and background, occlusion by people or objects, unusual poses, and the inherently ambiguous border band. The hardest breeds were {{worst_breeds}}.
+Surprisingly, most of the six worst cases are annotation errors: 7 test trimaps contain no pet pixels at all (we checked the raw files), so a correct prediction scores IoU 0. Genuine failures are small pets (mean IoU {{small_pet_iou:.2f}} for the smallest 10% vs. {{large_pet_iou:.2f}} for the largest 10%), thin parts such as legs and tails, and the ambiguous border band. The hardest breeds were {{worst_breeds}}.
 
 ### Q15. How did you make the results reproducible?
 A fixed seed (42) controls the split, initialisation, data order and augmentation; the split lists are saved; every run writes its exact config, per-epoch history and best checkpoint; one command (`scripts/run_all.py`) regenerates all metrics, tables and figures; and the report and slides are generated from those files, so no number is typed by hand.

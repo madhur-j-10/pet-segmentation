@@ -1,0 +1,4 @@
+model,mIoU,mDice,PixelAcc,Precision,Recall,IoU_pet,IoU_border,Δ mIoU vs first
+"U-Net/ResNet18 (CE, aug)",0.81672,0.89194,0.93737,0.89995,0.88497,0.89078,0.61748,0.00000
+"U-Net/ResNet18 (Dice, aug)",0.82007,0.89467,0.93703,0.89421,0.89515,0.88764,0.63039,0.00335
+"U-Net/ResNet18 (CE+Dice, aug)",0.81845,0.89333,0.93725,0.89719,0.88971,0.88966,0.62374,0.00173

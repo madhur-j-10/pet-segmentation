@@ -1,0 +1,58 @@
+{
+  "experiment": "baseline_ce_noaug",
+  "model": "baseline_cnn",
+  "loss": "ce",
+  "augmentation": false,
+  "pretrained": false,
+  "best_epoch": 23,
+  "best_val_miou": 0.7259760327348564,
+  "params_m": 6.196387,
+  "inference_img_per_s": 224.6715875855715,
+  "device": "cuda",
+  "image_size": 256,
+  "n_test_images": 3669,
+  "test": {
+    "pixel_acc": 0.8937747567510306,
+    "miou": 0.7294448689629962,
+    "mdice": 0.8312282288781404,
+    "mprecision": 0.8356800509116763,
+    "mrecall": 0.8270475222129129,
+    "per_class": {
+      "background": {
+        "iou": 0.8936186082938896,
+        "dice": 0.9438211098897271,
+        "precision": 0.935315445304231,
+        "recall": 0.9524828935226178
+      },
+      "pet": {
+        "iou": 0.8034799129349149,
+        "dice": 0.8910328384277506,
+        "precision": 0.9001579594977657,
+        "recall": 0.8820908678777925
+      },
+      "border": {
+        "iou": 0.49123608566018423,
+        "dice": 0.6588307383169438,
+        "precision": 0.6715667479330325,
+        "recall": 0.6465688052383283
+      }
+    },
+    "confusion_matrix": [
+      [
+        132192150,
+        2774930,
+        3819822
+      ],
+      [
+        2978113,
+        63610187,
+        5524664
+      ],
+      [
+        6164033,
+        4280466,
+        19107219
+      ]
+    ]
+  }
+}
