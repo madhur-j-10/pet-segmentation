@@ -181,13 +181,31 @@ def render_slide(deck: Deck, spec: dict, ctx: dict):
     s = deck.new(spec.get("title"), spec.get("notes", ""), spec.get("section", ""))
     layout = spec.get("layout", "bullets")
     if layout == "title":
-        bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, SW, SH)
-        bg.fill.solid(); bg.fill.fore_color.rgb = ACCENT; bg.line.fill.background()
-        textbox(s, Inches(0.9), Inches(2.0), Inches(11.5), Inches(1.6), [spec["heading"]], size=44,
-                bold=True, color=WHITE)
-        textbox(s, Inches(0.9), Inches(3.55), Inches(11.5), Inches(0.8), [spec["subheading"]], size=22,
-                color=RGBColor(0xdc, 0xe7, 0xf5))
-        textbox(s, Inches(0.9), Inches(5.0), Inches(11.5), Inches(1.4), spec["authors"], size=18, color=WHITE)
+        # white background, blue accent bar, text left; real predictions on a light panel right
+        bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(0.22), SH)
+        bar.fill.solid(); bar.fill.fore_color.rgb = ACCENT; bar.line.fill.background()
+        px = Inches(7.25)
+        panel = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, px, 0, SW - px, SH)
+        panel.fill.solid(); panel.fill.fore_color.rgb = LIGHT; panel.line.fill.background()
+        lx, lw = Inches(0.85), Inches(6.1)
+        textbox(s, lx, Inches(1.35), lw, Inches(0.4), [spec.get("kicker", "DEEP LEARNING · COURSE PROJECT")],
+                size=13, bold=True, color=ACCENT)
+        textbox(s, lx, Inches(1.8), lw, Inches(1.5), spec["heading"].split("\n"), size=36, bold=True, color=INK)
+        textbox(s, lx, Inches(3.4), lw, Inches(0.9), [spec["subheading"]], size=17, color=INK2)
+        rule = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, lx, Inches(4.5), Inches(1.2), Inches(0.06))
+        rule.fill.solid(); rule.fill.fore_color.rgb = ACCENT; rule.line.fill.background()
+        names, info = spec["authors"][:-1], spec["authors"][-1]
+        textbox(s, lx, Inches(4.75), lw, Inches(0.45 * len(names)), names, size=17, bold=True, color=INK)
+        textbox(s, lx, Inches(4.8) + Inches(0.45 * len(names)), lw, Inches(0.5), [info], size=14, color=INK2)
+        cover = figs / spec.get("image", "cover.png")
+        if cover.exists():
+            iw = SW - px - Inches(0.9)
+            textbox(s, px + Inches(0.45), Inches(1.65), iw, Inches(0.4), ["Test photos  →  our model's predicted masks"],
+                    size=12, bold=True, color=ACCENT)
+            picture(s, cover, px + Inches(0.45), Inches(2.1), iw, Inches(3.45))
+            textbox(s, px + Inches(0.45), Inches(5.7), iw, Inches(0.4),
+                    ["blue = pet   ·   yellow = border   ·   U-Net / ResNet-18"], size=11, color=INK2,
+                    align=PP_ALIGN.CENTER)
         return
     if layout == "bullets":
         textbox(s, CX, CY, CW, CH, spec["bullets"], size=spec.get("size", 22), bullets=True, spacing=10)

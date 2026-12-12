@@ -110,9 +110,9 @@ def build_slides(ctx):
     return [
         # 1 ------------------------------------------------------------------ #
         dict(layout="title", title=None,
-             heading="Pet Image Segmentation Using Deep Learning",
+             heading="Pet Image Segmentation\nUsing Deep Learning",
              subheading="Baseline CNN vs. U-Net with a pretrained ResNet-18 encoder on Oxford-IIIT Pet",
-             authors=["Madhur Jain (24ucs116)   ·   Pallav Surana (24ucc187)", "Deep Learning: Course Project, December 2026"],
+             authors=["Madhur Jain (24ucs116)", "Pallav Surana (24ucc187)", "Deep Learning: Course Project, December 2026"],
              notes="""Introduce the group and the topic. One sentence: we label every pixel of a pet photo as
 background, pet or border, compare a simple baseline with an improved U-Net, and run three ablation studies.
 (~30 s)"""),
